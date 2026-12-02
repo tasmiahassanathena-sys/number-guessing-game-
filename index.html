@@ -1,1 +1,237 @@
-noo!
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Number Guessing Game</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            text-align: center;
+            padding: 40px;
+            color: white;
+        }
+
+        .game {
+            background: white;
+            color: #333;
+            padding: 30px;
+            border-radius: 20px;
+            max-width: 400px;
+            margin: auto;
+            box-shadow: 0 5px 20px #333;
+        }
+
+        h1 {
+            color: #764ba2;
+        }
+
+        input {
+            padding: 12px;
+            width: 80%;
+            margin: 15px;
+            border: 2px solid #764ba2;
+            border-radius: 8px;
+        }
+
+        button {
+            padding: 12px 25px;
+            background: #764ba2;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #5a3685;
+        }
+
+        #message {
+            font-weight: bold;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="game">
+
+    <h1>🎮 Number Guessing Game</h1>
+
+    <h3 id="level">Level 1</h3>
+
+    <p id="instructions">
+        Guess the number between 1 and 50
+    </p>
+
+    <p id="numbers"></p>
+
+    <input type="number" id="guess"
+    placeholder="Enter your guess">
+
+    <br>
+
+    <button onclick="checkGuess()">Submit Guess</button>
+
+    <p id="message"></p>
+
+    <button onclick="restartGame()">Play Again</button>
+
+</div>
+
+<script>
+
+let currentLevel = 1;
+
+function checkGuess() {
+
+    let guess = Number(document.getElementById("guess").value);
+
+    let message = document.getElementById("message");
+
+    if (document.getElementById("guess").value === "") {
+        message.innerHTML = "Please enter a number!";
+        return;
+    }
+
+    if (currentLevel === 1) {
+
+        if (guess === 25) {
+            message.innerHTML = "Yes! You win Level 1!";
+        } else {
+            message.innerHTML = "Sorry! You lose Level 1.";
+            endGame();
+            return;
+        }
+
+        currentLevel = 2;
+        nextLevel();
+
+    }
+
+    else if (currentLevel === 2) {
+
+        let numbers = [6, 7, 9, 8, 10];
+
+        if (numbers.includes(guess)) {
+            message.innerHTML =
+            "Yay! You win Level 2! Congratulations!";
+        } else {
+            message.innerHTML =
+            "Sorry! You lose Level 2.";
+            endGame();
+            return;
+        }
+
+        currentLevel = 3;
+        nextLevel();
+
+    }
+
+    else if (currentLevel === 3) {
+
+        let numbers = [80, 40, 70, 60];
+
+        if (numbers.includes(guess)) {
+            message.innerHTML =
+            "Yay! You win Level 3! Good job!";
+        } else {
+            message.innerHTML =
+            "Sorry! You lose Level 3. Game over!";
+            endGame();
+            return;
+        }
+
+        message.innerHTML =
+        "🏆 AMAZING! YOU COMPLETED ALL 3 LEVELS!";
+
+        document.getElementById("level").innerHTML = "Game Completed!";
+        document.getElementById("instructions").innerHTML =
+        "Congratulations! You are the winner!";
+
+        document.getElementById("numbers").innerHTML = "";
+
+        document.getElementById("guess").style.display = "none";
+        document.querySelector(".game button").style.display = "none";
+
+    }
+
+    document.getElementById("guess").value = "";
+
+}
+
+function nextLevel() {
+
+    document.getElementById("level").innerHTML =
+    "Level " + currentLevel;
+
+    document.getElementById("guess").value = "";
+
+    if (currentLevel === 2) {
+
+        document.getElementById("instructions").innerHTML =
+        "Guess a number from the list below!";
+
+        document.getElementById("numbers").innerHTML =
+        "6, 7, 9, 8, 10";
+
+    }
+
+    else if (currentLevel === 3) {
+
+        document.getElementById("instructions").innerHTML =
+        "It's getting harder! Guess from this list!";
+
+        document.getElementById("numbers").innerHTML =
+        "80, 40, 70, 60";
+
+    }
+
+}
+
+function endGame() {
+
+    document.getElementById("level").innerHTML =
+    "Game Over!";
+
+    document.getElementById("instructions").innerHTML =
+    "Better luck next time!";
+
+    document.getElementById("numbers").innerHTML = "";
+
+    document.getElementById("guess").style.display = "none";
+
+    document.querySelector(".game button").style.display = "none";
+
+}
+
+function restartGame() {
+
+    currentLevel = 1;
+
+    document.getElementById("level").innerHTML = "Level 1";
+
+    document.getElementById("instructions").innerHTML =
+    "Guess the number between 1 and 50";
+
+    document.getElementById("numbers").innerHTML = "";
+
+    document.getElementById("message").innerHTML = "";
+
+    document.getElementById("guess").style.display = "inline-block";
+
+    document.getElementById("guess").value = "";
+
+    document.querySelector(".game button").style.display =
+    "inline-block";
+
+}
+
+</script>
+
+</body>
+</html>
